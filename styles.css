@@ -179,8 +179,12 @@ p{margin:0 0 1em;max-width:66ch}
 .pdf a{font-size:.9375rem;margin-top:0}
 .letter{margin:0;border:1.5px dashed #8FAAB5;border-radius:6px;padding:28px}
 .letter blockquote{margin:0 0 20px;font-size:1.3125rem;line-height:1.45;font-style:italic;font-variation-settings:"wdth" 92;color:#fff}
-.letter figcaption{color:#D5E0E4;font-size:.9375rem}
-.letter figcaption b{display:block;color:#fff;font-weight:600;font-size:1rem}
+.letter-top{display:grid;grid-template-columns:minmax(0,1fr) 160px;gap:32px;align-items:start}
+.who{color:#D5E0E4;font-size:.9375rem;margin:0}
+.who b{display:block;color:#fff;font-weight:600;font-size:1rem}
+.rec-photo{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:4px}
+.rec-photo.ph-img{display:grid;font-size:.875rem;padding:8px}
+@media(max-width:560px){.letter-top{grid-template-columns:minmax(0,1fr) 88px;gap:16px}.letter{padding:20px}.letter blockquote{font-size:1.125rem}}
 .letter a{color:#fff;display:inline-block}
 .recs a:focus-visible{outline-color:#fff}
 
