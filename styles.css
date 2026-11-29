@@ -169,12 +169,19 @@ p{margin:0 0 1em;max-width:66ch}
 .recs h2{color:#fff}
 .recs .intro{color:#D5E0E4}
 .letters{display:grid;gap:28px}
-@media(min-width:900px){.letters{grid-template-columns:1fr 1fr}}
+.letter blockquote{max-width:60ch}
+.pdf{margin-top:14px}
+.pdf summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;font-weight:600;text-decoration:underline;text-underline-offset:.2em;list-style:none}
+.pdf summary::-webkit-details-marker{display:none}
+.pdf .hide,.pdf[open] .show{display:none}
+.pdf[open] .hide{display:inline}
+.pdf iframe{display:block;width:100%;height:min(80vh,900px);border:0;border-radius:4px;background:#fff;margin:12px 0}
+.pdf a{font-size:.9375rem;margin-top:0}
 .letter{margin:0;border:1.5px dashed #8FAAB5;border-radius:6px;padding:28px}
 .letter blockquote{margin:0 0 20px;font-size:1.3125rem;line-height:1.45;font-style:italic;font-variation-settings:"wdth" 92;color:#fff}
 .letter figcaption{color:#D5E0E4;font-size:.9375rem}
 .letter figcaption b{display:block;color:#fff;font-weight:600;font-size:1rem}
-.letter a{color:#fff;display:inline-block;margin-top:14px}
+.letter a{color:#fff;display:inline-block}
 .recs a:focus-visible{outline-color:#fff}
 
 /* contact + footer */
