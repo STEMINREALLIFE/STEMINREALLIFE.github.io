@@ -1,0 +1,30 @@
+/* Projects page: full-width category bars that open to show their projects.
+   Loaded only by projects.html, after styles.css. */
+.cats{display:grid;gap:10px}
+.cat-h{margin:0;font-size:inherit}
+.cat-btn{display:flex;align-items:center;gap:16px;width:100%;min-height:56px;padding:0 22px;
+  border:0;border-radius:4px;background:var(--teal);color:#fff;font:inherit;text-align:left;cursor:pointer;
+  transition:background .15s}
+.cat-btn:hover{background:#28596B}
+.cat-btn[aria-expanded=true]{background:var(--navy);border-radius:4px 4px 0 0}
+.cat-btn:focus-visible{outline:3px solid var(--slate);outline-offset:3px}
+.cat-name{font-size:1.1875rem;font-weight:700;font-variation-settings:"wdth" 112}
+.cat-count{margin-left:auto;font-size:.9375rem;color:#D5E0E4}
+.cat-icon{position:relative;flex:none;width:14px;height:14px}
+.cat-icon::before,.cat-icon::after{content:"";position:absolute;left:0;top:6px;width:14px;height:2px;background:#fff;transition:transform .2s}
+.cat-icon::after{transform:rotate(90deg)}
+.cat-btn[aria-expanded=true] .cat-icon::after{transform:rotate(0deg)}
+
+.cat-panel{background:var(--bg);border:1px solid var(--rule);border-top:0;border-radius:0 0 4px 4px;
+  padding:4px clamp(18px,3vw,32px);animation:reveal .25s ease-out}
+@keyframes reveal{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.cat-panel{animation:none}.cat-icon::after,.cat-btn{transition:none}}
+
+.proj{display:grid;gap:20px 40px;padding:28px 0;border-bottom:1px solid var(--rule)}
+.proj:last-child{border-bottom:0}
+@media(min-width:760px){.proj{grid-template-columns:minmax(0,1fr) 300px;align-items:start}}
+.proj h3{font-size:1.3125rem}
+.proj-date{color:var(--soft);margin:6px 0 12px}
+.proj-text p:last-child{margin-bottom:0}
+.proj-img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px}
+.proj-img.ph-img{display:grid;background:var(--tint2);color:var(--soft);font-size:.875rem}
