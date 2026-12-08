@@ -1,13 +1,15 @@
 {
-  // Columns are half-years: 0 = Jan–Jun 2023 ... 8 = Jan–Jun 2027. `row` stacks items inside a lane.
-  const LANES = [
-    {id:'robotics', name:'Robotics', rows:2},
-    {id:'software', name:'Software', rows:2},
-    {id:'research', name:'Research', rows:1},
-    {id:'service',  name:'Service',  rows:1}
+  // HOW TO EDIT
+  // - CATEGORIES sets the bars and their order. A project's `lane` must match a category id.
+  // - Projects show newest first, sorted by `end`, then `start`
+  //   (half-years: 0 = Jan–Jun 2023 ... 8 = Jan–Jun 2027). `row` is no longer used.
+  // - Add a picture to a project with: image:'images/your-file.jpg',
+  const CATEGORIES = [
+    {id:'robotics', name:'Robotics'},
+    {id:'software', name:'Software'},
+    {id:'research', name:'Research'},
+    {id:'service',  name:'Service'}
   ];
-  const YEARS = [['2023',0,1],['2024',2,3],['2025',4,5],['2026',6,7],['2027',8,8]];
-  const NOW_COL = 7; // Jul–Dec 2026
 
   const PROJECTS = [
     {id:'lead', lane:'robotics', row:0, start:5, end:8, title:'Scouting and Strategy Lead', date:'2025 – present',
@@ -39,50 +41,55 @@
      text:'Helped build a childcare center.'}
   ];
 
+
   const RAV = `<div class="formula">
     <math display="block"><mrow><mi>RAV</mi><mo>=</mo><mn>0.20</mn><msub><mi>x</mi><mtext>last</mtext></msub><mo>+</mo><mn>0.25</mn><msub><mover><mi>x</mi><mo>¯</mo></mover><mtext>all</mtext></msub><mo>+</mo><mn>0.35</mn><msub><mover><mi>x</mi><mo>¯</mo></mover><mtext>last 3</mtext></msub><mo>+</mo><mn>0.20</mn><msub><mover><mi>x</mi><mo>¯</mo></mover><mtext>best 3</mtext></msub></mrow></math>
     <p>x is a team’s score in a match; x̄ is an average over the matches named.</p></div>`;
 
-  const tl = document.getElementById('tl');
-  const detail = document.getElementById('detail');
-  const laneStart = {}; let r = 2;
-  LANES.forEach(l => { laneStart[l.id] = r; r += l.rows; });
-  const lastRow = r;
-  tl.style.gridTemplateRows = `auto repeat(${lastRow - 2}, minmax(64px, auto))`;
+  const root = document.getElementById('cats');
+  const byNewest = (a, b) => (b.end ?? 0) - (a.end ?? 0) || (b.start ?? 0) - (a.start ?? 0);
 
-  let html = '<div class="corner"></div>';
-  html += YEARS.map(([y,a,b]) => `<div class="yr" style="grid-column:${a+2}/${b+3}">${y}</div>`).join('');
-  html += LANES.map((l,i) => {
-    const rows = `${laneStart[l.id]}/${laneStart[l.id] + l.rows}`, alt = i % 2 ? ' alt' : '';
-    return `<div class="lane${alt}" style="grid-row:${rows}">${l.name}</div><div class="stripe${alt}" style="grid-row:${rows}"></div>`;
-  }).join('');
-  html += YEARS.slice(1).map(([,a]) => `<div class="div" style="grid-column:${a+2}"></div>`).join('');
-  html += `<div class="now" style="grid-column:${NOW_COL+2}" aria-hidden="true"></div>`;
-  html += PROJECTS.map(p => `<button class="item" type="button" data-id="${p.id}" aria-pressed="false"
-      style="grid-column:${p.start+2}/${p.end+3};grid-row:${laneStart[p.lane] + p.row}">
-      <b>${p.title}</b><small>${p.date}</small></button>`).join('');
-  tl.innerHTML = html;
-
-  const laneName = id => LANES.find(l => l.id === id).name;
-  function show(id){
-    const p = PROJECTS.find(x => x.id === id);
-    tl.querySelectorAll('.item').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === id));
-    const img = p.image
-      ? `<img src="${p.image}" alt="${p.title}">`
-      : `<div class="ph-img">Project image goes here<br>4 : 3</div>`;
-    detail.innerHTML = `<div>
-        <p class="d-lane">${laneName(p.lane)}</p>
+  const card = p => `<article class="proj">
+      <div class="proj-text">
         <h3>${p.title}</h3>
-        <p class="d-date">${p.date}</p>
+        <p class="proj-date">${p.date}</p>
         <p>${p.text}</p>
         ${p.formula ? RAV : ''}
-        ${p.link ? `<p><a href="${p.link.href}">${p.link.label}</a></p>` : ''}
-      </div>${img}`;
+        ${p.link ? `<p><a href="${p.link.href}" target="_blank">${p.link.label}</a></p>` : ''}
+      </div>
+      ${p.image ? `<img class="proj-img" src="${p.image}" alt="${p.title}">`
+                : '<div class="proj-img ph-img">Project image goes here</div>'}
+    </article>`;
+
+  root.innerHTML = CATEGORIES.map(c => {
+    const list = PROJECTS.filter(p => p.lane === c.id).sort(byNewest);
+    const n = list.length;
+    return `<div class="cat" id="${c.id}">
+      <h2 class="cat-h">
+        <button class="cat-btn" type="button" aria-expanded="false" aria-controls="panel-${c.id}">
+          <span class="cat-name">${c.name}</span>
+          <span class="cat-count">${n} ${n === 1 ? 'project' : 'projects'}</span>
+          <span class="cat-icon" aria-hidden="true"></span>
+        </button>
+      </h2>
+      <div class="cat-panel" id="panel-${c.id}" hidden>${list.map(card).join('')}</div>
+    </div>`;
+  }).join('');
+
+  function setOpen(btn, open){
+    btn.setAttribute('aria-expanded', open);
+    document.getElementById(btn.getAttribute('aria-controls')).hidden = !open;
   }
-  const body = p => `<p>${p.text}</p>${p.formula ? RAV : ''}${p.link ? `<p><a href="${p.link.href}">${p.link.label}</a></p>` : ''}`;
-  document.getElementById('tl-list').innerHTML = [...PROJECTS].sort((a,b) => b.start - a.start || b.end - a.end)
-    .map(p => `<li><details><summary><b>${p.title}</b><small>${laneName(p.lane)}, ${p.date}</small></summary>
-      <div class="body">${body(p)}${p.image ? `<img src="${p.image}" alt="${p.title}" style="width:100%">` : '<div class="ph-img">Project image goes here</div>'}</div></details></li>`).join('');
-  tl.addEventListener('click', e => { const b = e.target.closest('.item'); if (b) show(b.dataset.id); });
-  show('scout');
+  root.addEventListener('click', e => {
+    const btn = e.target.closest('.cat-btn');
+    if (btn) setOpen(btn, btn.getAttribute('aria-expanded') !== 'true');
+  });
+
+  // A link like projects.html#software opens that category.
+  const fromHash = () => {
+    const target = location.hash && document.querySelector(`.cat${location.hash} .cat-btn`);
+    if (target) setOpen(target, true);
+  };
+  fromHash();
+  window.addEventListener('hashchange', fromHash);
 }
