@@ -13,7 +13,7 @@
 
   const PROJECTS = [
     {id:'lead', lane:'robotics', row:0, start:5, end:8, title:'Scouting and Strategy Lead', date:'2025 – present',
-     text:'I run scouting for FRC Team 5572, The Rosbots: what we track in every match, how scouters collect it, and how we turn it into alliance-selection picks. I also help wire the robot, and I’m writing an 8 – 10 hour training course so the next lead can take over.'},
+     text:'I run the scouting and strategy department for FRC Team 5572, The Rosbots. I used data engineering skills to build the full data collection system: a 34-field schema, an offline PWA, and QR-code transfer into a Google Form and Sheets backend. I also data analytics (Sheets views, streak tracking, defense ratings) and data science (logistic-regression win probability and my RAV ranking) to help us strategize before matches and when we choose teams to join our alliance during playoffs .'},
     {id:'sa', lane:'robotics', row:1, start:6, end:6, title:'San Antonio Regional finals', date:'Spring 2026',
      text:'Our data showed D.A.D.S. (Team 10518) had the highest defense rating at the event, 4.2 out of 5. They became the second pick on our alliance with Droid Rage (Team 3035), and the alliance reached the finals.'},
     {id:'scout', lane:'software', row:0, start:5, end:6, title:'Offline scouting web app', date:'2025 – 26',
