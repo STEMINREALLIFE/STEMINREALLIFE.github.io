@@ -28,3 +28,10 @@
 .proj-text p:last-child{margin-bottom:0}
 .proj-img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px}
 .proj-img.ph-img{display:grid;background:var(--tint2);color:var(--soft);font-size:.875rem}
+
+.proj-link{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--teal);border-radius:4px;
+  color:var(--link);font-weight:600;text-decoration:none;transition:background .15s,color .15s}
+a.proj-link:hover{background:var(--teal);color:#fff}
+.proj-link-empty{border-style:dashed;border-color:var(--slate);color:var(--soft);font-weight:500}
+@media(prefers-color-scheme:dark){.proj-link{border-color:var(--slate)}}
+img.proj-img{object-fit:contain;background:var(--tint2)}
