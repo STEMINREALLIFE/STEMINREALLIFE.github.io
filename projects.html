@@ -9,7 +9,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,62..125,300..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="projects.css">
+<script src="lightbox.js" defer></script>
+<link rel="stylesheet" href="projects.css?v=4">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -36,14 +37,14 @@
 <section class="page-head">
   <div class="wrap">
     <h1>Projects</h1>
-    <p>My projects, sorted by category. Select a category to see its projects.</p>
+    <p>My projects, sorted by category.</p>
   </div>
 </section>
 
-<section class="page tl-band">
-  <div class="wrap">
-    <!-- The category bars and projects are built from the list in projects.js -->
-    <div class="cats" id="cats"></div>
+<section class="page">
+  <div class="wrap narrow">
+    <!-- The projects are built from the list in projects.js -->
+    <div id="cats"></div>
     <nav class="pager" aria-label="Previous and next page"><a href="about.html"><small>Previous page</small><b>About me</b></a><a class="next" href="experience.html"><small>Next page</small><b>Experience</b></a></nav>
   </div>
 </section>
@@ -55,6 +56,6 @@
     <a href="index.html">Home</a>
   </div>
 </footer>
-<script src="projects.js"></script>
+<script src="projects.js?v=4"></script>
 </body>
 </html>

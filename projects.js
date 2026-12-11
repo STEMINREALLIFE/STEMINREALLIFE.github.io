@@ -1,6 +1,7 @@
 {
   // HOW TO EDIT
-  // - CATEGORIES sets the bars and their order. A project's `lane` must match a category id.
+  // - CATEGORIES sets the section headings and their order. A project's `lane` must match a category id.
+  // - Optional: add  org:'Where or with whom',  to show a second line under a project's title.
   // - Projects show newest first, sorted by `end`, then `start`
   //   (half-years: 0 = Jan–Jun 2023 ... 8 = Jan–Jun 2027). `row` is no longer used.
   // - Add a picture to a project with: image:'images/your-file.jpg',
@@ -68,51 +69,18 @@
     if (!p.link) return '';
     const label = p.link.label || 'View project';
     return p.link.href
-      ? `<p><a class="proj-link" href="${p.link.href}" target="_blank" rel="noopener">${label}</a></p>`
-      : `<p><span class="proj-link proj-link-empty">${label}: link goes here</span></p>`;
+      ? `<a href="${p.link.href}" target="_blank" rel="noopener">${label}</a>`
+      : `<p><span class="ph">${label}: link goes here</span></p>`;
   };
 
-  const card = p => `<article class="proj">
-      <div class="proj-text">
-        <h3>${p.title}</h3>
-        <p class="proj-date">${p.date}</p>
-        <p>${p.text}</p>
-        ${linkHtml(p)}
-        ${p.formula ? RAV : ''}
-      </div>
-      ${p.image ? `<img class="proj-img" src="${p.image}" alt="${p.title}">`
-                : '<div class="proj-img ph-img">Project image goes here</div>'}
-    </article>`;
+  const row = p => `<div class="row">
+    <div class="row-text"><span class="role">${p.title}</span><span class="org">${p.org || ''}</span><span class="when">${p.date}</span><p>${p.text}</p>${p.formula ? RAV : ''}${linkHtml(p)}</div>
+    ${p.image ? `<img class="row-img" src="${p.image}" alt="${p.title}">` : '<div class="row-img ph-img">Photo</div>'}
+  </div>`;
 
   root.innerHTML = CATEGORIES.map(c => {
     const list = PROJECTS.filter(p => p.lane === c.id).sort(byNewest);
-    const n = list.length;
-    return `<div class="cat" id="${c.id}">
-      <h2 class="cat-h">
-        <button class="cat-btn" type="button" aria-expanded="false" aria-controls="panel-${c.id}">
-          <span class="cat-name">${c.name}</span>
-          <span class="cat-count">${n} ${n === 1 ? 'project' : 'projects'}</span>
-          <span class="cat-icon" aria-hidden="true"></span>
-        </button>
-      </h2>
-      <div class="cat-panel" id="panel-${c.id}" hidden>${list.map(card).join('')}</div>
-    </div>`;
+    if (!list.length) return '';
+    return `<div class="group"><h1>${c.name}</h1>\n${list.map(row).join('\n')}\n</div>`;
   }).join('');
-
-  function setOpen(btn, open){
-    btn.setAttribute('aria-expanded', open);
-    document.getElementById(btn.getAttribute('aria-controls')).hidden = !open;
-  }
-  root.addEventListener('click', e => {
-    const btn = e.target.closest('.cat-btn');
-    if (btn) setOpen(btn, btn.getAttribute('aria-expanded') !== 'true');
-  });
-
-  // A link like projects.html#software opens that category.
-  const fromHash = () => {
-    const target = location.hash && document.querySelector(`.cat${location.hash} .cat-btn`);
-    if (target) setOpen(target, true);
-  };
-  fromHash();
-  window.addEventListener('hashchange', fromHash);
 }
