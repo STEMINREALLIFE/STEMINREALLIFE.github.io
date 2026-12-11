@@ -5,6 +5,7 @@
   // - Projects show newest first, sorted by `end`, then `start`
   //   (half-years: 0 = Jan–Jun 2023 ... 8 = Jan–Jun 2027). `row` is no longer used.
   // - Add a picture to a project with: image:'images/your-file.jpg',
+  // - Or add a video instead with: video:'videos/your-file.mp4',  (it loops silently; click for full screen with sound)
   // - Each project's link shows under its text. Paste the address between the quotes after href:
   //   An empty href:'' shows a dashed placeholder. Delete the whole link line to show no link.
   // - Inside text, write apostrophes as ’ (curly), not ' , or the page breaks.
@@ -43,14 +44,15 @@
      text:'A week working with children in foster care and care centers, plus shifts at a food bank.',
      link:{href:'', label:'See photos from the trip'}},
     {id:'guapiles', lane:'service', row:0, start:3, end:3, title:'Guápiles, Costa Rica', date:'Summer 2024',
+     image:'images/2024.jpg',
      text:'Helped physically build part of a church, worked at the local Summer VBS. Construction work: tying rebar, mixing concrete and laying cinder block. I also helped translate between Spanish and English for our group.',
      link:{href:'', label:'See photos from the trip'}},
     {id:'okc', lane:'service', row:0, start:5, end:5, title:'Oklahoma City', date:'Summer 2025',
      text:'Built a fence for a housing program that serves people experiencing homelessness, and worked at a food bank.',
      link:{href:'', label:'See photos from the trip'}},
     {id:'cr', lane:'service', row:0, start:7, end:7, title:'Costa Rica', date:'Summer 2026',
-     text:'Helped physically build part of a church, worked at the local Summer VBS. Construction work: tying rebar, mixing concrete and laying cinder block. I also helped translate between Spanish and English for our group.',
-     link:{href:'', label:'See photos from the trip'}},
+     video:'videos/costa-rica.mp4',
+     text:'Helped physically build part of a church, worked at the local Summer VBS. Construction work: tying rebar, mixing concrete and laying cinder block. I also helped translate between Spanish and English for our group.'},
     {id:'JROTC', lane:'spreadsheet', row:0, start:5, end:8, title:'JROTC Ball Sign-Up Data Analysis', date:'November 2026 – January 2027',
      image:'images/Ball.png',
      text:'Made the Sign-Up Google Form and Sheet for our Military Ball. Used basic spreadsheet COUNT formulas.',
@@ -73,9 +75,18 @@
       : `<p><span class="ph">${label}: link goes here</span></p>`;
   };
 
+  const media = p => {
+    if (p.video) return `<div class="row-media">
+      <video class="row-img fs-video" src="${p.video}" autoplay muted loop playsinline preload="metadata" tabindex="0"
+             disablepictureinpicture controlslist="nopictureinpicture" aria-label="${p.title} video. Press Enter to watch full screen."></video>
+      <p class="vid-hint">Click the video to watch full screen</p></div>`;
+    if (p.image) return `<img class="row-img" src="${p.image}" alt="${p.title}">`;
+    return '<div class="row-img ph-img">Photo</div>';
+  };
+
   const row = p => `<div class="row">
     <div class="row-text"><span class="role">${p.title}</span><span class="org">${p.org || ''}</span><span class="when">${p.date}</span><p>${p.text}</p>${p.formula ? RAV : ''}${linkHtml(p)}</div>
-    ${p.image ? `<img class="row-img" src="${p.image}" alt="${p.title}">` : '<div class="row-img ph-img">Photo</div>'}
+    ${media(p)}
   </div>`;
 
   root.innerHTML = CATEGORIES.map(c => {
@@ -83,4 +94,22 @@
     if (!list.length) return '';
     return `<div class="group"><h1>${c.name}</h1>\n${list.map(row).join('\n')}\n</div>`;
   }).join('');
+
+  // Videos: loop silently on the page; click or tap for full screen with sound and controls.
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  root.querySelectorAll('.fs-video').forEach(v => {
+    if (reduce) { v.pause(); v.controls = true; }
+    const open = () => {
+      v.muted = false; v.controls = true; v.play();
+      if (v.requestFullscreen) v.requestFullscreen().catch(() => {});
+      else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();   // iPhone
+    };
+    const close = () => { v.muted = true; v.controls = reduce; if (!reduce) v.play(); };
+    v.addEventListener('click', () => { if (!document.fullscreenElement) open(); });
+    v.addEventListener('keydown', e => {
+      if ((e.key === 'Enter' || e.key === ' ') && !document.fullscreenElement) { e.preventDefault(); open(); }
+    });
+    document.addEventListener('fullscreenchange', () => { if (document.fullscreenElement !== v) close(); });
+    v.addEventListener('webkitendfullscreen', close);
+  });
 }
