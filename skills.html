@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skills | Cole Roberts</title>
+<meta name="description" content="Cole Roberts: San Antonio high school senior, FRC scouting and strategy lead, incoming MIS student at Texas A&amp;M Mays Business School.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,62..125,300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+/* Skills page only: same layout as Experience, with a photo to the right of each skill */
+.row{grid-template-columns:minmax(0,1fr) 200px;gap:16px 32px;align-items:start}
+.row-text{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 24px}
+.row-img{display:block;width:100%;height:auto;border-radius:4px}
+.row-img.ph-img{display:grid;aspect-ratio:4/3;background:var(--tint2);color:var(--soft);font-size:.875rem}
+.tags{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.tags li{padding:8px 14px;border:1.5px solid var(--slate);border-radius:4px;font-weight:500}
+@media(max-width:560px){
+  .row{grid-template-columns:1fr}
+  .row-text{grid-template-columns:1fr}
+  .row-text .when{grid-row:auto;grid-column:1;padding:0}
+  .row-img{max-width:320px}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">Cole Roberts</a>
+    <nav class="links" aria-label="Pages">
+      <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="experience.html">Experience</a>
+      <a href="skills.html" aria-current="page">Skills</a>
+      <a href="education.html">Education</a>
+      <a href="certifications.html">Certifications</a>
+      <a href="recommendations.html">Recommendations</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="page-head">
+  <div class="wrap">
+    <h1>Skills</h1>
+    <p>What I can do, and where I’ve used it.</p>
+  </div>
+</section>
+
+<section class="page">
+  <div class="wrap narrow">
+<div class="group"><h1>Data and Analytics</h1>
+<div class="row">
+  <div class="row-text"><span class="role">Data Collection</span><span class="org">FRC scouting system, JROTC Military Ball</span><span class="when"></span><p>Designed a 34-field scouting form and an offline app that turns each match entry into a QR code and sends it to a Google Form and Sheets backend. Built the Google Form and Sheet for our JROTC Military Ball sign-ups.</p></div>
+  <!-- IMAGE (Data Collection): replace the div below with <img class="row-img" src="images/your-file.jpg" alt="Describe the photo"> -->
+  <div class="row-img ph-img">Photo</div>
+</div>
+<div class="row">
+  <div class="row-text"><span class="role">Data Analysis and Statistical Analysis</span><span class="org">FRC scouting, AP Statistics</span><span class="when"></span><p>Built a logistic-regression win probability, defense ratings, streak tracking and my own RAV ranking metric to choose alliance partners. Passed AP Statistics: hypothesis tests, confidence intervals, chi-square tests and regression.</p></div>
+  <!-- IMAGE (Data Analysis and Statistical Analysis): replace the div below with <img class="row-img" src="images/your-file.jpg" alt="Describe the photo"> -->
+  <div class="row-img ph-img">Photo</div>
+</div>
+<div class="row">
+  <div class="row-text"><span class="role">Spreadsheets</span><span class="org">Google Sheets, Microsoft Excel</span><span class="when"></span><p>Write formulas like FILTER, SORT, INDIRECT, COUNT and lookups. Built the Rosbots Point Tracker, which keeps every member’s point total and ranking updated automatically.</p></div>
+  <!-- IMAGE (Spreadsheets): replace the div below with <img class="row-img" src="images/your-file.jpg" alt="Describe the photo"> -->
+  <div class="row-img ph-img">Photo</div>
+</div>
+<div class="row">
+  <div class="row-text"><span class="role">Record Keeping</span><span class="org">Club treasurer roles, JROTC</span><span class="when"></span><p>Treasurer of Mu Alpha Theta and STEM Ambassadors, and founding treasurer of Science National Honor Society. As JROTC captain I organize and maintain the program’s student data.</p></div>
+  <!-- IMAGE (Record Keeping): replace the div below with <img class="row-img" src="images/your-file.jpg" alt="Describe the photo"> -->
+  <div class="row-img ph-img">Photo</div>
+</div>
+<div class="row">
+  <div class="row-text"><span class="role">Workflows and Schedule Management</span><span class="org">Personal task system</span><span class="when"></span><p>Run my assignments and deadlines from a to-do spreadsheet that my phone assistant reads and updates, and that calls me every morning with what is due that week.</p></div>
+  <!-- IMAGE (Workflows and Schedule Management): replace the div below with <img class="row-img" src="images/your-file.jpg" alt="Describe the photo"> -->
+  <div class="row-img ph-img">Photo</div>
+</div>
+</div>
+<div class="group"><h1>Programming and Web</h1>
+<div class="row">
+  <div class="row-text"><span class="role">Web Design</span><span class="org">HTML, CSS and JavaScript</span><span class="when"></span><p>Maintain this website, built an offline scouting web app with service-worker caching and QR codes, and built a Catan companion app with full game logic.</p></div>
+  <!-- IMAGE (Web Design): replace the div below with <img class="row-img" src="images/your-file.jpg" alt="Describe the photo"> -->
+  <div class="row-img ph-img">Photo</div>
+</div>
+<div class="row">
+  <div class="row-text"><span class="role">Java</span><span class="org">AP Computer Science A, FRC</span><span class="when"></span><p>Passed the AP Computer Science A exam and work with Java through FIRST Robotics.</p></div>
+  <!-- IMAGE (Java): replace the div below with <img class="row-img" src="images/your-file.jpg" alt="Describe the photo"> -->
+  <div class="row-img ph-img">Photo</div>
+</div>
+<div class="row">
+  <div class="row-text"><span class="role">Python</span><span class="org"></span><span class="when"></span><p><span class="ph">Add an example of how you’ve used Python</span></p></div>
+  <!-- IMAGE (Python): replace the div below with <img class="row-img" src="images/your-file.jpg" alt="Describe the photo"> -->
+  <div class="row-img ph-img">Photo</div>
+</div>
+<div class="row">
+  <div class="row-text"><span class="role">AI Tools and APIs</span><span class="org">Claude API, Twilio, Render</span><span class="when"></span><p>Built Claude Call, a phone assistant that connects the Claude API to Twilio phone calls and runs on Render. Used Claude to build a game-playing algorithm for our team’s mock kickoff game.</p></div>
+  <!-- IMAGE (AI Tools and APIs): replace the div below with <img class="row-img" src="images/your-file.jpg" alt="Describe the photo"> -->
+  <div class="row-img ph-img">Photo</div>
+</div>
+<div class="row">
+  <div class="row-text"><span class="role">Google Workspace</span><span class="org">Drive, Docs, Forms, Sheets, Apps Script</span><span class="when"></span><p>Use Forms and Sheets as data backends and wrote an Apps Script web app that lets my phone assistant add, edit and remove tasks.</p></div>
+  <!-- IMAGE (Google Workspace): replace the div below with <img class="row-img" src="images/your-file.jpg" alt="Describe the photo"> -->
+  <div class="row-img ph-img">Photo</div>
+</div>
+<div class="row">
+  <div class="row-text"><span class="role">Troubleshooting</span><span class="org">Web apps and robot electronics</span><span class="when"></span><p>Find and fix problems in my own web apps and in the robot’s electrical system.</p></div>
+  <!-- IMAGE (Troubleshooting): replace the div below with <img class="row-img" src="images/your-file.jpg" alt="Describe the photo"> -->
+  <div class="row-img ph-img">Photo</div>
+</div>
+</div>
+<div class="group"><h1>Hands-On and Technical</h1>
+<div class="row">
+  <div class="row-text"><span class="role">FIRST Robotics</span><span class="org">FRC Team 5572, The Rosbots</span><span class="when"></span><p>Scouting and Strategy Lead. At the 2026 San Antonio Regional, our scouting data picked the alliance partner that helped us reach the finals.</p></div>
+  <img class="row-img" src="images/Rosbot.png" alt="Rosbots robotics team">
+</div>
+<div class="row">
+  <div class="row-text"><span class="role">Electrical Circuit Wiring</span><span class="org">FRC Team 5572</span><span class="when"></span><p>Help wire the team’s competition robot.</p></div>
+  <!-- IMAGE (Electrical Circuit Wiring): replace the div below with <img class="row-img" src="images/your-file.jpg" alt="Describe the photo"> -->
+  <div class="row-img ph-img">Photo</div>
+</div>
+<div class="row">
+  <div class="row-text"><span class="role">Construction</span><span class="org">Service trips to Costa Rica and Oklahoma City</span><span class="when"></span><p>Tied rebar, mixed concrete and laid cinder block in Guápiles, Costa Rica; built a fence for a housing program in Oklahoma City; helped build a childcare center in Costa Rica.</p></div>
+  <!-- IMAGE (Construction): replace the div below with <img class="row-img" src="images/your-file.jpg" alt="Describe the photo"> -->
+  <div class="row-img ph-img">Photo</div>
+</div>
+<div class="row">
+  <div class="row-text"><span class="role">AED-Assisted CPR</span><span class="org">Lifeguarding, Aquatica Pool Management</span><span class="when"></span><p>Trained in CPR and AED use as a lifeguard in summer 2025.</p></div>
+  <img class="row-img" src="images/Pool.png" alt="Lifeguarding">
+</div>
+<div class="row">
+  <div class="row-text"><span class="role">Technical and Scientific Writing</span><span class="org">STEM Technical Writing, AP Research, AP Seminar</span><span class="when"></span><p>Wrote an AP Seminar research paper on urban design and community mental health, and am writing an AP Research study on school drinking-fountain water quality.</p></div>
+  <!-- IMAGE (Technical and Scientific Writing): replace the div below with <img class="row-img" src="images/your-file.jpg" alt="Describe the photo"> -->
+  <div class="row-img ph-img">Photo</div>
+</div>
+</div>
+<div class="group"><h1>Leadership and Communication</h1>
+<div class="row">
+  <div class="row-text"><span class="role">Leadership</span><span class="org">Mu Alpha Theta, JROTC, FRC</span><span class="when"></span><p>As president, grew Mu Alpha Theta from 54 to more than 80 members. JROTC captain and Scouting and Strategy Lead for FRC Team 5572.</p></div>
+  <img class="row-img" src="images/MAT.png" alt="Mu Alpha Theta">
+</div>
+<div class="row">
+  <div class="row-text"><span class="role">Mentoring and Training Material</span><span class="org">FRC, Mu Alpha Theta, Sunday School</span><span class="when"></span><p>Led training for 10 other scouters, and am writing an 8 – 10 hour course for the next scouting lead. Mentor Mu Alpha Theta’s new officers and teach 5th graders in Sunday School.</p></div>
+  <!-- IMAGE (Mentoring and Training Material): replace the div below with <img class="row-img" src="images/your-file.jpg" alt="Describe the photo"> -->
+  <div class="row-img ph-img">Photo</div>
+</div>
+<div class="row">
+  <div class="row-text"><span class="role">Event Planning and Outreach</span><span class="org">Coker Global Methodist Church, Mu Alpha Theta</span><span class="when"></span><p>Help organize youth group events, including project-managing our Winter Retreat, and recruited new Mu Alpha Theta members.</p></div>
+  <!-- IMAGE (Event Planning and Outreach): replace the div below with <img class="row-img" src="images/your-file.jpg" alt="Describe the photo"> -->
+  <div class="row-img ph-img">Photo</div>
+</div>
+<div class="row">
+  <div class="row-text"><span class="role">Public Speaking and Presentations</span><span class="org">AP Seminar, club leadership</span><span class="when"></span><p>Presented research in AP Seminar and lead meetings as a club officer.</p></div>
+  <!-- IMAGE (Public Speaking and Presentations): replace the div below with <img class="row-img" src="images/your-file.jpg" alt="Describe the photo"> -->
+  <div class="row-img ph-img">Photo</div>
+</div>
+<div class="row">
+  <div class="row-text"><span class="role">Translation</span><span class="org">English and Spanish</span><span class="when"></span><p>Translated between Spanish and English for my service team in Guápiles, Costa Rica. Took AP Spanish Language.</p></div>
+  <!-- IMAGE (Translation): replace the div below with <img class="row-img" src="images/your-file.jpg" alt="Describe the photo"> -->
+  <div class="row-img ph-img">Photo</div>
+</div>
+<div class="row">
+  <div class="row-text"><span class="role">Customer Service</span><span class="org">Chick-fil-A</span><span class="when"></span><p>Front-of-house team member since June 2022.</p></div>
+  <img class="row-img" src="images/Chick.png" alt="Chick-fil-A">
+</div>
+<div class="row">
+  <div class="row-text"><span class="role">Teamwork</span><span class="org">JROTC Raider Team, cross country and track</span><span class="when"></span><p>Two-time first place with the JROTC Raider Team at the NEISD Urban Raider Challenge, and a varsity runner in cross country and track.</p></div>
+  <!-- IMAGE (Teamwork): replace the div below with <img class="row-img" src="images/your-file.jpg" alt="Describe the photo"> -->
+  <div class="row-img ph-img">Photo</div>
+</div>
+</div>
+<div class="group"><h1>Personal Strengths</h1>
+<ul class="tags"><li>Organization</li><li>Attention to detail</li><li>Accountability</li><li>Decision making</li><li>Flexibility</li><li>Integrity</li><li>Interpersonal skills</li><li>Time management</li><li>Clear communication</li><li>Planning and research</li><li>Technical reading comprehension</li><li>Passion for learning</li></ul>
+</div>
+    <nav class="pager" aria-label="Previous and next page"><a href="experience.html"><small>Previous page</small><b>Experience</b></a><a class="next" href="education.html"><small>Next page</small><b>Education</b></a></nav>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Cole Roberts</span>
+    <a href="index.html">Home</a>
+  </div>
+</footer>
+</body>
+</html>
