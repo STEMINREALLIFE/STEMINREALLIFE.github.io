@@ -8,7 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,62..125,300..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css"><script src="lightbox.js" defer></script
+<link rel="stylesheet" href="styles.css">
+<script src="site.js"></script>
+<script src="lightbox.js" defer></script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -35,18 +37,30 @@
 <section class="hero">
   <div class="wrap">
     <div>
+      <a class="badge" href="education.html"><span class="pulse" aria-hidden="true"></span>Admitted to Texas A&amp;M Mays · Fall 2027<span class="arr" aria-hidden="true">→</span></a>
       <h1 class="name"><span>Cole</span><span>Roberts</span></h1>
       <p class="motto">Leading the workplace through data.</p>
       <p class="lede">High school senior in San Antonio, scouting and strategy lead for FRC Team 5572, and an incoming Management Information Systems student at Texas A&amp;M’s Mays Business School.</p>
       <div class="btns">
-        <a class="btn solid" href="projects.html">See my projects</a>
+        <a class="btn solid" href="projects.html">See my projects<span class="arr" aria-hidden="true">→</span></a>
         <a class="btn line" href="contact.html">Contact me</a>
       </div>
     </div>
     <div class="portrait">
       <!-- IMAGE: replace this div with <img src="images/headshot.jpg" alt="Cole Roberts"> -->
-      <img src="images/headshot.png" alt="Cole Roberts">
+      <picture><source srcset="images/headshot.webp" type="image/webp"><img src="images/headshot.png" alt="Cole Roberts" fetchpriority="high"></picture>
     </div>
+  </div>
+</section>
+
+<section class="stats-band" aria-label="Highlights">
+  <div class="wrap">
+    <ul class="stats">
+      <li><b><span data-count="2">2</span><small> of 502</small></b><span>Class rank, GPA 108.9 weighted</span></li>
+      <li><b>54 → <span data-count="80">80</span>+</b><span>Mu Alpha Theta members as president</span></li>
+      <li><b><span data-count="8">8</span> APs</b><span>Passed by the end of junior year</span></li>
+      <li><b>Finals</b><span>2026 San Antonio Regional, partner picked with my scouting data</span></li>
+    </ul>
   </div>
 </section>
 
@@ -54,13 +68,13 @@
   <div class="wrap">
     <h2>What’s on this site</h2>
     <ul class="dir">
-      <li><a href="about.html"><b>About me</b><span>Who I am, where I’m headed and the tools I use.</span></a></li>
-      <li><a href="projects.html"><b>Projects</b><span>Robotics, software, research and service on one timeline.</span></a></li>
-      <li><a href="experience.html"><b>Experience</b><span>Work, leadership roles and athletics.</span></a></li>
-      <li><a href="education.html"><b>Education</b><span>Texas A&amp;M Mays Business School and Legacy of Educational Excellence High School.</span></a></li>
-      <li><a href="certifications.html"><b>Certifications</b><span>Certificates I’ve earned.</span></a></li>
-      <li><a href="recommendations.html"><b>Recommendations</b><span>Letters from people I’ve worked with.</span></a></li>
-      <li><a href="contact.html"><b>Contact</b><span>How to reach me.</span></a></li>
+      <li><a href="about.html"><b>About me</b><span>Who I am, where I’m headed and the tools I use.</span><i class="go" aria-hidden="true">→</i></a></li>
+      <li><a href="projects.html"><b>Projects</b><span>Robotics, software, research and service on one timeline.</span><i class="go" aria-hidden="true">→</i></a></li>
+      <li><a href="experience.html"><b>Experience</b><span>Work, leadership roles and athletics.</span><i class="go" aria-hidden="true">→</i></a></li>
+      <li><a href="education.html"><b>Education</b><span>Texas A&amp;M Mays Business School and Legacy of Educational Excellence High School.</span><i class="go" aria-hidden="true">→</i></a></li>
+      <li><a href="certifications.html"><b>Certifications</b><span>Certificates I’ve earned.</span><i class="go" aria-hidden="true">→</i></a></li>
+      <li><a href="recommendations.html"><b>Recommendations</b><span>Letters from people I’ve worked with.</span><i class="go" aria-hidden="true">→</i></a></li>
+      <li><a href="contact.html"><b>Contact</b><span>How to reach me.</span><i class="go" aria-hidden="true">→</i></a></li>
     </ul>
   </div>
 </section>

@@ -34,26 +34,18 @@
      image:'images/Claude.jpeg',
      text:'An AI personal assistant I talk to over the phone. Did some research and bought Claude a phone number for it to use. Built with Twilio and the Claude API and hosted on Render. It reads and updates my to-do spreadsheet, checks my calendar, remembers past calls, and calls me every morning with what is due that week.',
      link:{href:'https://github.com/STEMINREALLIFE/CCA', label:'See how it works'}},
-    {id:'iwa', lane:'research', row:0, start:5, end:6, title:'AP Seminar research paper', date:'2025 – 26',
-     text:'An individual research paper on how urban design affects community mental health.',
-     link:{href:'', label:'Read the paper'}},
-    {id:'apr', lane:'research', row:0, start:7, end:8, title:'AP Research: school fountain water', date:'2026 – 27',
-     text:'My question: how do contaminants and impurities in LEE NEISD school drinking fountains compare with the other water sources available to people in the district? (In progress)',
-     link:{href:'', label:'Read about the research'}},
-    {id:'dallas', lane:'service', row:0, start:1, end:1, title:'Dallas, Texas', date:'Summer 2023',
-     text:'A week working with children in foster care and care centers, plus shifts at a food bank.',
-     link:{href:'', label:'See photos from the trip'}},
     {id:'guapiles', lane:'service', row:0, start:3, end:3, title:'Guápiles, Costa Rica', date:'Summer 2024',
      image:'images/2024.jpg',
      text:'Helped physically build part of a church, worked at the local Summer VBS. Construction work: tying rebar, mixing concrete and laying cinder block. I also helped translate between Spanish and English for our group.',
      link:{href:'', label:'See photos from the trip'}},
     {id:'okc', lane:'service', row:0, start:5, end:5, title:'Oklahoma City', date:'Summer 2025',
+     image:'images/Fence.jpg',
      text:'Built a fence for a housing program that serves people experiencing homelessness, and worked at a food bank.',
      link:{href:'', label:'See photos from the trip'}},
     {id:'cr', lane:'service', row:0, start:7, end:7, title:'Costa Rica', date:'Summer 2026',
      video:'videos/costa-rica.mp4',
      text:'Helped physically build part of a church, worked at the local Summer VBS. Construction work: tying rebar, mixing concrete and laying cinder block. I also helped translate between Spanish and English for our group.'},
-    {id:'JROTC', lane:'spreadsheet', row:0, start:5, end:8, title:'JROTC Ball Sign-Up Data Analysis', date:'November 2026 – January 2027',
+    {id:'JROTC', lane:'spreadsheet', row:0, start:5, end:8, title:'JROTC Ball Sign-Up Data Analysis', date:'Nov 2026 – Jan 2027',
      image:'images/Ball.png',
      text:'Made the Sign-Up Google Form and Sheet for our Military Ball. Used basic spreadsheet COUNT formulas.',
      link:{href:'https://docs.google.com/spreadsheets/d/1fXn4sXlu3EPQEpZjD4g6uMcGp6-ZZ-hu7iE8njKDhTg/edit?usp=sharing', label:'See the spreadsheet'}}
@@ -80,7 +72,7 @@
       <video class="row-img fs-video" src="${p.video}" autoplay muted loop playsinline preload="metadata" tabindex="0"
              disablepictureinpicture controlslist="nopictureinpicture" aria-label="${p.title} video. Press Enter to watch full screen."></video>
       <p class="vid-hint">Click the video to watch full screen</p></div>`;
-    if (p.image) return `<img class="row-img" src="${p.image}" alt="${p.title}">`;
+    if (p.image) return `<img class="row-img" loading="lazy" decoding="async" src="${p.image}" alt="${p.title}">`;
     return '<div class="row-img ph-img">Photo</div>';
   };
 
@@ -92,7 +84,7 @@
   root.innerHTML = CATEGORIES.map(c => {
     const list = PROJECTS.filter(p => p.lane === c.id).sort(byNewest);
     if (!list.length) return '';
-    return `<div class="group"><h1>${c.name}</h1>\n${list.map(row).join('\n')}\n</div>`;
+    return `<div class="group"><h2>${c.name}</h2>\n${list.map(row).join('\n')}\n</div>`;
   }).join('');
 
   // Videos: loop silently on the page; click or tap for full screen with sound and controls.

@@ -8,7 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,62..125,300..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css"><script src="lightbox.js" defer></script
+<link rel="stylesheet" href="styles.css">
+<script src="site.js"></script>
+<script src="lightbox.js" defer></script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -41,11 +43,12 @@
 
 <section class="page">
   <div class="wrap narrow">
-    <dl class="contact-list">
-      <div><dt>Email</dt><dd><span class="ph">cole.roberts111@outlook.com</span></dd></div>
-      <div><dt>LinkedIn</dt><dd><span class="ph">https://www.linkedin.com/in/cole-roberts-8b258a419/</span></dd></div>
-      <div><dt>GitHub</dt><dd><a href="https://github.com/STEMINREALLIFE">https://github.com/STEMINREALLIFE</a></dd></div>
-    </dl>
+    <ul class="contact-cards">
+      <li><span class="cc-label">Email</span><a href="mailto:cole.roberts111@outlook.com">cole.roberts111@outlook.com</a>
+        <button class="copy" type="button" data-copy="cole.roberts111@outlook.com">Copy</button></li>
+      <li><span class="cc-label">LinkedIn</span><a href="https://www.linkedin.com/in/cole-roberts-8b258a419/" target="_blank" rel="noopener">Cole Roberts on LinkedIn</a></li>
+      <li><span class="cc-label">GitHub</span><a href="https://github.com/STEMINREALLIFE" target="_blank" rel="noopener">github.com/STEMINREALLIFE</a></li>
+    </ul>
     <nav class="pager" aria-label="Previous and next page"><a href="recommendations.html"><small>Previous page</small><b>Recommendations</b></a></nav>
   </div>
 </section>
