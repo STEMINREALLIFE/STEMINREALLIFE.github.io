@@ -1,0 +1,14 @@
+/* Projects page: same layout as Experience, with a photo to the right of each project.
+   Loaded only by projects.html, after styles.css. */
+.row{grid-template-columns:minmax(0,1fr) 200px;gap:16px 32px;align-items:start}
+.row-text{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 24px}
+.row-text .formula{grid-column:1/-1;margin-top:8px}
+.row-img{display:block;width:100%;height:auto;border-radius:4px}
+.row-img.ph-img{display:grid;aspect-ratio:4/3;background:var(--tint2);color:var(--soft);font-size:.875rem}
+.row-text > a{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;min-height:44px;margin-top:4px;font-weight:600}
+@media(max-width:560px){
+  .row{grid-template-columns:1fr}
+  .row-text{grid-template-columns:1fr}
+  .row-text .when{grid-row:auto;grid-column:1;padding:0}
+  .row-img{max-width:320px}
+}

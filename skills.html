@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skills | Cole Roberts</title>
+<meta name="description" content="Cole Roberts: San Antonio high school senior, FRC scouting and strategy lead, incoming MIS student at Texas A&amp;M Mays Business School.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,62..125,300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="site.js"></script>
+<script src="lightbox.js" defer></script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+/* Skills page only: same layout as Experience, with a photo to the right of each skill */
+.row{grid-template-columns:minmax(0,1fr) 200px;gap:16px 32px;align-items:start}
+.row-text{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 24px}
+.row-img{display:block;width:100%;height:auto;border-radius:4px}
+.row-img.ph-img{display:grid;aspect-ratio:4/3;background:var(--tint2);color:var(--soft);font-size:.875rem}
+.row-media{display:grid;gap:10px;align-content:start}
+.fs-video{cursor:zoom-in;background:#000}
+.vid-hint{font-size:.8125rem;color:var(--soft);margin:0}
+@media(hover:none){.vid-hint{font-size:0}.vid-hint::after{content:"Tap a video to watch full screen";font-size:.8125rem}}
+.tags{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.tags li{padding:8px 14px;border:1.5px solid var(--slate);border-radius:4px;font-weight:500}
+@media(max-width:560px){
+  .row{grid-template-columns:1fr}
+  .row-text{grid-template-columns:1fr}
+  .row-text .when{grid-row:auto;grid-column:1;padding:0}
+  .row-img{max-width:320px}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">Cole Roberts</a>
+    <nav class="links" aria-label="Pages">
+      <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="experience.html">Experience</a>
+      <a href="skills.html" aria-current="page">Skills</a>
+      <a href="education.html">Education</a>
+      <a href="certifications.html">Certifications</a>
+      <a href="recommendations.html">Recommendations</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="page-head">
+  <div class="wrap">
+    <h1>Skills</h1>
+    <p>What I can do, and where I’ve used it.</p>
+  </div>
+</section>
+
+<section class="page">
+  <div class="wrap narrow">
+<div class="group"><h2>Data and Analytics</h2>
+<div class="row">
+  <div class="row-text"><span class="role">Data Collection</span><span class="org">FRC scouting system, JROTC Military Ball</span><span class="when"></span><p>Designed an offline app that turns each match entry into a QR code and sends it to a Google Form and Sheets backend. Built the Google Form and Sheet for our JROTC Military Ball sign-ups.</p></div>
+  <!-- IMAGE (Data Collection): replace the div below with <img loading="lazy" decoding="async" class="row-img" src="images/your-file.jpg" alt="Data Collection"> -->
+  <img loading="lazy" decoding="async" class="row-img" src="images/Site.png" alt="Data Collection">
+</div>
+<div class="row">
+  <div class="row-text"><span class="role">Data Analysis and Statistical Analysis</span><span class="org">FRC scouting, AP Statistics</span><span class="when"></span><p>Built a logistic-regression win probability, defense ratings, streak tracking and my own RAV ranking metric to choose robotics alliance partners. Took AP Statistics and passed the test.</p></div>
+  <!-- IMAGE (Data Analysis and Statistical Analysis): replace the div below with <img loading="lazy" decoding="async" class="row-img" src="images/your-file.jpg" alt="Data Analysis and Statistical Analysis"> -->
+  <img loading="lazy" decoding="async" class="row-img" src="images/Data.png" alt="Data Analysis and Statistical Analysis">
+</div>
+<div class="row">
+  <div class="row-text"><span class="role">Spreadsheets</span><span class="org">Google Sheets, Microsoft Excel</span><span class="when"></span><p>Write formulas like FILTER, SORT, COUNT and lookups. Built the Rosbots Point Tracker, which keeps every member’s point total and ranking updated automatically. I use charts to visually display data.</p></div>
+  <!-- IMAGE (Spreadsheets): replace the div below with <img loading="lazy" decoding="async" class="row-img" src="images/your-file.jpg" alt="Spreadsheets"> -->
+  <img loading="lazy" decoding="async" class="row-img" src="images/Info.png" alt="Spreadsheets">
+</div>
+<div class="row">
+  <div class="row-text"><span class="role">Record Keeping</span><span class="org">Club treasurer roles, JROTC</span><span class="when"></span><p>I was the treasurer of Mu Alpha Theta, STEM Ambassadors, and founding treasurer of Science National Honor Society where I automated attendance and managed monetary records. As JROTC captain I organize and maintain the program’s student data.</p></div>
+  <!-- IMAGE (Record Keeping): replace the div below with <img loading="lazy" decoding="async" class="row-img" src="images/your-file.jpg" alt="Record Keeping"> -->
+  <img loading="lazy" decoding="async" class="row-img" src="images/MATT.png" alt="Record Keeping">
+</div>
+<div class="row">
+  <div class="row-text"><span class="role">Workflows and Schedule Management</span><span class="org">Personal task system</span><span class="when"></span><p>I keep track of my assignments and deadlines in a to-do list spreadsheet that my phone assistant reads and updates.</p></div>
+  <!-- IMAGE (Workflows and Schedule Management): replace the div below with <img loading="lazy" decoding="async" class="row-img" src="images/your-file.jpg" alt="Workflows and Schedule Management"> -->
+  <img loading="lazy" decoding="async" class="row-img" src="images/ToDo.png" alt="Workflows and Schedule Management">
+</div>
+</div>
+<div class="group"><h2>Programming and Web</h2>
+<div class="row">
+  <div class="row-text"><span class="role">Web Design</span><span class="org">FRC robotics</span><span class="when"></span><p>I maintain this website, and built an offline web app for scouting robots.</p></div>
+  <!-- IMAGE (Web Design): replace the div below with <img loading="lazy" decoding="async" class="row-img" src="images/your-file.jpg" alt="Web Design"> -->
+  <img loading="lazy" decoding="async" class="row-img" src="images/Website.png" alt="Web Design">
+</div>
+<div class="row">
+  <div class="row-text"><span class="role">Java</span><span class="org">AP Computer Science A, FRC</span><span class="when"></span><p>Passed the AP Computer Science A exam and work with Java through FIRST Robotics. I have an entry-level certification in Java as well.</p></div>
+  <!-- IMAGE (Java): replace the div below with <img loading="lazy" decoding="async" class="row-img" src="images/your-file.jpg" alt="Java"> -->
+  <img loading="lazy" decoding="async" class="row-img" src="images/Java.jpg" alt="Java">
+</div>
+<div class="row">
+  <div class="row-text"><span class="role">Python</span><span class="org">Certification</span><span class="when"></span><p>I have an entry-level certification in Python.</p></div>
+  <!-- IMAGE (Python): replace the div below with <img loading="lazy" decoding="async" class="row-img" src="images/your-file.jpg" alt="Python"> -->
+  <img loading="lazy" decoding="async" class="row-img" src="images/Python.jpg" alt="Python">
+</div>
+<div class="row">
+  <div class="row-text"><span class="role">AI Tools and APIs</span><span class="org">Claude API, Twilio, Render</span><span class="when"></span><p>I have experience using AI tools and APIs like Claude Console to create helpful applications.</p></div>
+  <!-- IMAGE (AI Tools and APIs): replace the div below with <img loading="lazy" decoding="async" class="row-img" src="images/your-file.jpg" alt="AI Tools and APIs"> -->
+  <img loading="lazy" decoding="async" class="row-img" src="images/Con.png" alt="AI Tools and APIs">
+</div>
+<div class="row">
+  <div class="row-text"><span class="role">Google Workspace</span><span class="org">Drive, Docs, Slides, Forms, Sheets, Apps Script</span><span class="when"></span><p>Use Forms and Sheets as data backends and wrote an Apps Script web app that lets my phone assistant add, edit and remove tasks.</p></div>
+  <!-- IMAGE (Google Workspace): replace the div below with <img loading="lazy" decoding="async" class="row-img" src="images/your-file.jpg" alt="Google Workspace"> -->
+  <img loading="lazy" decoding="async" class="row-img" src="images/Google.png" alt="Google Workspace">
+</div>
+<div class="row">
+  <div class="row-text"><span class="role">Troubleshooting</span><span class="org">Web apps and robot electronics</span><span class="when"></span><p>I find and fix problems in my own web apps and data systems. When using Claude (AI), I have had to work through a lot of issues when creating different projects, and I figured out solutions to fix them.</p></div>
+  <!-- IMAGE (Troubleshooting): replace the div below with <img loading="lazy" decoding="async" class="row-img" src="images/your-file.jpg" alt="Troubleshooting"> -->
+  <img loading="lazy" decoding="async" class="row-img" src="images/Error.png" alt="Troubleshooting">
+</div>
+</div>
+<div class="group"><h2>Hands-On and Technical</h2>
+<div class="row">
+  <div class="row-text"><span class="role">FIRST Robotics</span><span class="org">FRC Team 5572, The Rosbots</span><span class="when"></span><p>Scouting and Strategy Lead. At the 2026 San Antonio Regional, our scouting data picked the alliance partner that helped us reach the finals.</p></div>
+  <img loading="lazy" decoding="async" class="row-img" src="images/Rosbot.jpg" alt="Rosbots robotics team">
+</div>
+<div class="row">
+  <div class="row-text"><span class="role">Electrical Circuit Wiring</span><span class="org">FRC Team 5572</span><span class="when"></span><p>Helped wire the team’s competition robot.</p></div>
+  <!-- IMAGE (Electrical Circuit Wiring): replace the div below with <img loading="lazy" decoding="async" class="row-img" src="images/your-file.jpg" alt="Electrical Circuit Wiring"> -->
+  <div class="row-media">
+    <video class="row-img fs-video" src="videos/droid.mp4" autoplay muted loop playsinline preload="metadata" tabindex="0"
+           disablepictureinpicture controlslist="nopictureinpicture"
+           aria-label="Close-up of the robot’s wiring. Press Enter to watch full screen."></video>
+    <p class="vid-hint">Click the video to watch full screen</p>
+  </div>
+</div>
+<div class="row">
+  <div class="row-text"><span class="role">Video Editing</span><span class="org">FRC Team 5572, The Rosbots</span><span class="when"></span><p>Made two major videos to help promote our robotics team: our 2025 robot reveal and a recruitment video.</p></div>
+  <!-- Both videos sit in one column on the right. They are long, so they don't autoplay: click one to play it full screen with sound. -->
+  <div class="row-media">
+    <video class="row-img fs-video" src="videos/robot-reveal-2025.mp4#t=1" autoplay muted loop playsinline preload="metadata" tabindex="0"
+           disablepictureinpicture controlslist="nopictureinpicture"
+           aria-label="Rosbots 2025 robot reveal video. Press Enter to play full screen."></video>
+    <video class="row-img fs-video" src="videos/rosbots-recruitment.mp4#t=1" autoplay muted loop playsinline preload="metadata" tabindex="0"
+           disablepictureinpicture controlslist="nopictureinpicture"
+           aria-label="Rosbots recruitment video. Press Enter to play full screen."></video>
+    <p class="vid-hint">Click a video to watch full screen</p>
+  </div>
+</div>
+<div class="row">
+  <div class="row-text"><span class="role">AED-Assisted CPR</span><span class="org">Lifeguarding, Aquatica Pool Management</span><span class="when"></span><p>Trained in CPR and AED use as a lifeguard in summer 2025.</p></div>
+  <img loading="lazy" decoding="async" class="row-img" src="images/Pool.jpg" alt="Lifeguarding">
+</div>
+</div>
+<div class="group"><h2>Leadership and Communication</h2>
+<div class="row">
+  <div class="row-text"><span class="role">Leadership</span><span class="org">Mu Alpha Theta, JROTC, FRC</span><span class="when"></span><p>As president, grew Mu Alpha Theta from 54 to more than 80 members. JROTC captain and Scouting and Strategy Lead for FRC Team 5572.</p></div>
+  <img loading="lazy" decoding="async" class="row-img" src="images/MAT.jpg" alt="Mu Alpha Theta">
+</div>
+<div class="row">
+  <div class="row-text"><span class="role">Mentoring and Training Material</span><span class="org">FRC, Mu Alpha Theta, Sunday School</span><span class="when"></span><p>Led training for 10 other scouters, and am writing an 8 – 10 hour course for the next scouting lead. I mentor Mu Alpha Theta’s new officers and teach 5th graders in Sunday School.</p></div>
+  <!-- IMAGE (Mentoring and Training Material): replace the div below with <img loading="lazy" decoding="async" class="row-img" src="images/your-file.jpg" alt="Mentoring and Training Material"> -->
+  <img loading="lazy" decoding="async" class="row-img" src="images/Mentor.jpeg" alt="Mu Alpha Theta">
+</div>
+<div class="row">
+  <div class="row-text"><span class="role">Event Planning and Outreach</span><span class="org">Coker Global Methodist Church, Mu Alpha Theta</span><span class="when"></span><p>Helped organize youth group events, managing transportation logistics for one of our Youth Group Winter Retreats, and recruited new members for a lot of the organizations I’ve been a part of.</p></div>
+  <!-- IMAGE (Event Planning and Outreach): replace the div below with <img loading="lazy" decoding="async" class="row-img" src="images/your-file.jpg" alt="Event Planning and Outreach"> -->
+  <img loading="lazy" decoding="async" class="row-img" src="images/Circle.JPG" alt="Mu Alpha Theta">
+</div>
+<div class="row">
+  <div class="row-text"><span class="role">Public Speaking and Presentations</span><span class="org">AP Seminar, club leadership</span><span class="when"></span><p>Lead meetings as a club officer, made presentations for those meetings.</p></div>
+  <!-- IMAGE (Public Speaking and Presentations): replace the div below with <img loading="lazy" decoding="async" class="row-img" src="images/your-file.jpg" alt="Public Speaking and Presentations"> -->
+  <div class="row-img ph-img">Photo</div>
+</div>
+<div class="row">
+  <div class="row-text"><span class="role">Translation</span><span class="org">English and Spanish</span><span class="when"></span><p>Translated between Spanish and English for my service team in Costa Rica. Took AP Spanish Language.</p></div>
+  <!-- IMAGE (Translation): replace the div below with <img loading="lazy" decoding="async" class="row-img" src="images/your-file.jpg" alt="Translation"> -->
+  <div class="row-img ph-img">Photo</div>
+</div>
+<div class="row">
+  <div class="row-text"><span class="role">Customer Service</span><span class="org">Chick-fil-A</span><span class="when"></span><p>Front-of-house team member since June 2022.</p></div>
+  <img loading="lazy" decoding="async" class="row-img" src="images/Chick.jpg" alt="Chick-fil-A">
+</div>
+<div class="row">
+  <div class="row-text"><span class="role">Teamwork</span><span class="org">JROTC Raider Team, cross country and track</span><span class="when"></span><p>Two-time first place with the JROTC Raider Team at the NEISD Urban Raider Challenge, and a varsity runner in cross country and track. Worked well with fellow officers and during group projects.</p></div>
+  <!-- IMAGE (Teamwork): replace the div below with <img loading="lazy" decoding="async" class="row-img" src="images/your-file.jpg" alt="Teamwork"> -->
+  <img loading="lazy" decoding="async" class="row-img" src="images/Raider.jpg" alt="JROTC Raider Team">
+</div>
+</div>
+<div class="group"><h2>Personal Strengths</h2>
+<ul class="tags"><li>Organization</li><li>Attention to detail</li><li>Accountability</li><li>Decision making</li><li>Flexibility</li><li>Integrity</li><li>Interpersonal skills</li><li>Time management</li><li>Clear communication</li><li>Planning and research</li><li>Technical reading comprehension</li><li>Passion for learning</li></ul>
+</div>
+    <nav class="pager" aria-label="Previous and next page"><a href="experience.html"><small>Previous page</small><b>Experience</b></a><a class="next" href="education.html"><small>Next page</small><b>Education</b></a></nav>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Cole Roberts</span>
+    <a href="index.html">Home</a>
+  </div>
+</footer>
+<script>
+  // Click or tap any video to watch it full screen with sound and controls.
+  // Looping clips go back to a silent loop afterward; long videos pause.
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.fs-video').forEach(v => {
+    const loops = v.hasAttribute('autoplay');
+    if (reduce && loops) { v.pause(); v.controls = true; }
+    const open = () => {
+      v.dataset.open = '1'; v.muted = false; v.controls = true; v.play();
+      if (v.requestFullscreen) v.requestFullscreen().catch(() => {});
+      else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();   // iPhone
+    };
+    const close = () => {
+      v.controls = false;
+      if (loops && !reduce) { v.muted = true; v.play(); } else { v.pause(); }
+    };
+    v.addEventListener('click', () => { if (!document.fullscreenElement) open(); });
+    v.addEventListener('keydown', e => {
+      if ((e.key === 'Enter' || e.key === ' ') && !document.fullscreenElement) { e.preventDefault(); open(); }
+    });
+    document.addEventListener('fullscreenchange', () => {
+      if (v.dataset.open && document.fullscreenElement !== v) { delete v.dataset.open; close(); }
+    });
+    v.addEventListener('webkitendfullscreen', () => { delete v.dataset.open; close(); });
+  });
+</script>
+</body>
+</html>
